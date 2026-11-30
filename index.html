@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dropka</title>
+<meta name="description" content="Симулятор открытия кейсов CS2 на виртуальные рубли: кейсы, апгрейды, контракты, сапёр и бонусы.">
+<meta name="theme-color" content="#0e1118">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='18' rx='3' fill='%23ffb547'/%3E%3Crect x='3' y='6' width='26' height='6' rx='2' fill='%23e08f1c'/%3E%3Crect x='13' y='12' width='6' height='5' rx='1' fill='%231a1206'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#cases" aria-label="Dropka, на главную">
+      <span class="logo-box" aria-hidden="true"></span>DROPKA
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#cases" data-nav="cases">Кейсы</a>
+      <a href="#upgrade" data-nav="upgrade">Апгрейд</a>
+      <a href="#contract" data-nav="contract">Контракт</a>
+      <a href="#mines" data-nav="mines">Сапёр</a>
+      <a href="#bonus" data-nav="bonus">Бонусы</a>
+    </nav>
+    <div class="top-right">
+      <a class="inv-btn" href="#inventory" data-nav="inventory" title="Инвентарь">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M8 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span id="invCount">0</span>
+      </a>
+      <a class="balance" href="#bonus" title="Баланс (виртуальные рубли)"><span id="balance">0</span> ₽</a>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Звук">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="soundIcon" d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="icon-btn" href="#profile" data-nav="profile" aria-label="Профиль">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="feed" aria-label="Последние дропы">
+  <div class="feed-label"><span class="live-dot"></span>Лента</div>
+  <div class="feed-track" id="feed"></div>
+</section>
+
+<main id="app" class="wrap"></main>
+
+<footer class="foot wrap">
+  <p>Dropka — симулятор. Баланс и скины виртуальные: их нельзя купить, вывести или обменять на реальные деньги. Прогресс хранится только в этом браузере.</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
