@@ -436,7 +436,7 @@ function renderUpgrade() {
   let angle = 0;
 
   const selSum = () => S.inv.filter(i => sel.has(i.u)).reduce((a, i) => a + SKINS[i.id].price, 0);
-  const chance = () => target ? Math.min(0.8, selSum() / target.price * 0.9) : 0;
+  const chance = () => target ? Math.min(0.9, selSum() / target.price * 1.05) : 0;
 
   app.innerHTML = `
     <div class="page-head"><div><div class="eyebrow">Апгрейд</div><h1>Рискни и прокачай скин</h1>
@@ -470,7 +470,7 @@ function renderUpgrade() {
     if (target && target.price <= sum) target = null;
     const targets = SKINS.filter(s => s.price > sum * 1.1).sort((a, b) => a.price - b.price);
     $('#tgtSlot').innerHTML = target ? skinCard(target, { glow: true }) : 'Выбери цель справа или множитель';
-    $('#tgtList').innerHTML = sum ? targets.slice(0, 40).map(s => skinCard(s, { cls: 'pick' + (target === s ? ' sel' : ''), attrs: `data-t="${s.id}"`, odds: oddsText(Math.min(0.8, sum / s.price * 0.9)) })).join('') : '';
+    $('#tgtList').innerHTML = sum ? targets.slice(0, 40).map(s => skinCard(s, { cls: 'pick' + (target === s ? ' sel' : ''), attrs: `data-t="${s.id}"`, odds: oddsText(Math.min(0.9, sum / s.price * 1.05)) })).join('') : '';
     const ch = chance();
     $('#chance').textContent = (ch * 100).toFixed(ch < 0.1 ? 2 : 1) + '%';
     $('#arc').setAttribute('stroke-dasharray', `${ch * 540.4} 541`);
@@ -536,11 +536,11 @@ function renderContract() {
     const chosen = S.inv.filter(i => sel.has(i.u));
     app.innerHTML = `
       <div class="page-head"><div><div class="eyebrow">Контракт</div><h1>Обмен 3–10 скинов на один</h1>
-        <p>Отдаёшь от 3 до 10 предметов и получаешь один случайный скин стоимостью от 0,3 до 3 сумм контракта.</p></div></div>
+        <p>Отдаёшь от 3 до 10 предметов и получаешь один случайный скин стоимостью от 0,5 до 3,5 сумм контракта.</p></div></div>
       <div class="panel contract-bar">
         <div class="slots">${Array.from({ length: 10 }, (_, i) => chosen[i] ? `<i class="f" style="--rc:${RARITY[SKINS[chosen[i].id].r].color}"></i>` : '<i></i>').join('')}</div>
         <div><div class="muted" style="font-size:12px;font-weight:800">СУММА</div><b class="num" style="font-size:20px">${money(sum)}</b></div>
-        <div class="muted">Можно получить: <b class="num" style="color:var(--fg)">${money(sum * 0.3)} – ${money(sum * 3)}</b></div>
+        <div class="muted">Можно получить: <b class="num" style="color:var(--fg)">${money(sum * 0.5)} – ${money(sum * 3.5)}</b></div>
         <span style="flex:1"></span>
         <button class="btn gold big" id="sign" ${sel.size >= 3 ? '' : 'disabled'}>${sel.size >= 3 ? 'Подписать контракт' : `Выбери ещё ${3 - sel.size}`}</button>
       </div>
@@ -558,7 +558,7 @@ function renderContract() {
     if (sign) sign.onclick = () => {
       const sum2 = selSum();
       const roll = Math.random();
-      const m = roll < 0.6 ? rand(0.3, 0.9) : roll < 0.9 ? rand(0.9, 1.5) : rand(1.5, 3);
+      const m = roll < 0.45 ? rand(0.5, 1) : roll < 0.83 ? rand(1, 1.8) : rand(1.8, 3.5);
       const want = sum2 * m;
       const res = SKINS.reduce((a, s) => Math.abs(Math.log(s.price / want)) < Math.abs(Math.log(a.price / want)) ? s : a);
       removeItems([...sel]);
@@ -579,7 +579,7 @@ function renderMines() {
   let bet = Math.min(100, Math.max(1, Math.floor(S.balance))) || 100;
   let mines = 3;
   let game = null; // {bet, mines, field:Set of mine idx, opened:Set}
-  const mult = (n, k) => { let m = 0.97; for (let i = 0; i < n; i++) m *= (25 - i) / (25 - k - i); return m; };
+  const mult = (n, k) => { let m = 1; for (let i = 0; i < n; i++) m *= (25 - i) / (25 - k - i); return m; };
 
   app.innerHTML = `
     <div class="page-head"><div><div class="eyebrow">Сапёр</div><h1>Найди кристаллы, обойди мины</h1>

@@ -6,10 +6,10 @@ const RARITY = {
   c:  { name: 'Ширпотреб',      color: '#b0c3d9', w: 1000 },
   i:  { name: 'Промышленное',   color: '#5e98d9', w: 600 },
   m:  { name: 'Армейское',      color: '#4b69ff', w: 320 },
-  r:  { name: 'Запрещённое',    color: '#8847ff', w: 64 },
-  cl: { name: 'Засекреченное',  color: '#d32ce6', w: 13 },
-  cv: { name: 'Тайное',         color: '#eb4b4b', w: 2.6 },
-  g:  { name: 'Редкий предмет', color: '#e4ae39', w: 0.7 },
+  r:  { name: 'Запрещённое',    color: '#8847ff', w: 110 },
+  cl: { name: 'Засекреченное',  color: '#d32ce6', w: 38 },
+  cv: { name: 'Тайное',         color: '#eb4b4b', w: 11 },
+  g:  { name: 'Редкий предмет', color: '#e4ae39', w: 4 },
 };
 
 /* [название, тип, редкость, цена] */
@@ -214,7 +214,7 @@ const CASE_GROUPS = [
   },
 ];
 
-const RTP = 0.9; // доля, которую кейс в среднем возвращает
+const RTP = 1.05; // доля, которую кейс в среднем возвращает (больше 1 — в среднем в плюс)
 
 function caseItems(c) {
   return [...new Set(c.pool)].map(n => SKIN_BY_NAME[n]).filter(Boolean);
