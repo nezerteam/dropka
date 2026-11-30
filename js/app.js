@@ -122,12 +122,17 @@ function splitName(name) {
 function gunSvg(type) {
   return `<svg class="gun" viewBox="0 0 120 48" aria-hidden="true"><path d="${SILHOUETTE[type] || SILHOUETTE.rifle}"/></svg>`;
 }
+/* настоящая картинка скина; если не загрузилась — показываем силуэт */
+function skinPic(skin) {
+  if (!skin.img) return gunSvg(skin.type);
+  return `<span class="pic"><img src="${skin.img}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add('noimg')">${gunSvg(skin.type)}</span>`;
+}
 function skinCard(skin, o = {}) {
   const [w, f] = splitName(skin.name);
   const cls = ['skin', o.cls || '', (skin.r === 'g' || skin.r === 'cv') && o.glow ? 'gold-glow' : ''].join(' ');
   return `<div class="${cls}" style="--rc:${RARITY[skin.r].color}" ${o.attrs || ''} title="${esc(skin.name)} — ${RARITY[skin.r].name}">
     ${o.odds != null ? `<span class="odds">${o.odds}</span>` : ''}
-    ${gunSvg(skin.type)}
+    ${skinPic(skin)}
     <span class="w">${esc(w)}</span>
     <span class="n">${esc(f || w)}</span>
     <span class="p">${money(skin.price)}</span>
@@ -179,7 +184,7 @@ function pushFeed(skin, who, where, me) {
   el.className = 'feed-item' + (me ? ' me' : '');
   el.style.setProperty('--rc', RARITY[skin.r].color);
   el.title = skin.name;
-  el.innerHTML = `${gunSvg(skin.type)}<b>${esc(splitName(skin.name)[1] || skin.name)}</b><small>${esc(who)} · ${esc(where)}</small>`;
+  el.innerHTML = `${skinPic(skin)}<b>${esc(splitName(skin.name)[1] || skin.name)}</b><small>${esc(who)} · ${esc(where)}</small>`;
   const track = $('#feed');
   track.prepend(el);
   while (track.children.length > 30) track.lastChild.remove();

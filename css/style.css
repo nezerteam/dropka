@@ -257,7 +257,7 @@ main { padding-block: 28px 40px; min-height: 60vh; }
   position: relative; height: 164px; border-radius: 16px; overflow: hidden;
   background: var(--bg2); border: 1px solid var(--line);
 }
-.roll.compact { height: 132px; }
+.roll.compact { height: 150px; }
 .strip .skin > * { flex-shrink: 0; }
 .roll::before, .roll::after { content: ""; position: absolute; top: 0; bottom: 0; width: 110px; z-index: 2; pointer-events: none; }
 .roll::before { left: 0; background: linear-gradient(90deg, var(--bg2), transparent); }
@@ -407,7 +407,7 @@ main { padding-block: 28px 40px; min-height: 60vh; }
   .balance { padding: 6px 10px; font-size: 14px; }
   .nav a { padding: 7px 10px; font-size: 14px; }
   .feed-label { font-size: 0; gap: 0; padding-right: 12px; }
-  .roll { height: 142px; }
+  .roll { height: 156px; }
   .strip .skin { width: 120px; flex-basis: 120px; }
   .skin svg.gun { height: 44px; }
   .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -417,4 +417,22 @@ main { padding-block: 28px 40px; min-height: 60vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- картинки скинов ---------- */
+.pic { display: block; position: relative; width: 100%; height: 76px; }
+.pic img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); user-select: none; }
+.pic svg.gun { position: absolute; inset: 0; height: 100% !important; opacity: 0; }
+.pic.noimg img { display: none; }
+.pic.noimg svg.gun { opacity: 1; }
+.skin .pic { margin-bottom: 2px; }
+.feed-item .pic { height: 34px; margin-bottom: 2px; }
+.feed-item .pic svg { width: 100%; height: 100%; margin: 0; }
+.strip .skin .pic { height: 70px; }
+.roll.compact .skin .pic { height: 52px; }
+.win-one .skin .pic { height: 170px; }
+.win-list:not(.win-one) .skin .pic { height: 90px; }
+@media (max-width: 760px) {
+  .pic { height: 60px; }
+  .strip .skin .pic { height: 56px; }
 }
