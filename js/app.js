@@ -125,7 +125,7 @@ function gunSvg(type) {
 /* настоящая картинка скина; если не загрузилась — показываем силуэт */
 function skinPic(skin) {
   if (!skin.img) return gunSvg(skin.type);
-  return `<span class="pic"><img src="${skin.img}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add('noimg')">${gunSvg(skin.type)}</span>`;
+  return `<span class="pic"><img src="${skin.img}" alt="" decoding="async" draggable="false" onerror="this.parentNode.classList.add('noimg')">${gunSvg(skin.type)}</span>`;
 }
 function skinCard(skin, o = {}) {
   const [w, f] = splitName(skin.name);
@@ -834,6 +834,8 @@ function renderProfile() {
 }
 
 /* ================= старт ================= */
+// заранее грузим все картинки, чтобы в рулетке ничего не моргало
+SKINS.forEach(sk => { if (sk.img) { const im = new Image(); im.decoding = 'async'; im.src = sk.img; } });
 $('#soundBtn').onclick = () => { S.sound = !S.sound; save(); renderSoundIcon(); if (S.sound) sfx.click(); };
 renderSoundIcon();
 $('#balance').textContent = fmt(S.balance);
